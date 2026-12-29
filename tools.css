@@ -1,0 +1,92 @@
+body { margin: 0; font-family: sans-serif; }
+
+/* header */
+.site-header { background: #f3f3f3; box-shadow: 0 3px 10px #ddd; margin-bottom: 30px; }
+.top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: 5px 20px; }
+
+/* hammer */
+.hammer-box { width: 160px; height: 144px; }
+.scene { position: relative; width: 400px; height: 360px; transform: scale(0.4); transform-origin: top left; }
+.scene img { position: absolute; }
+.hammer {
+  width: 210px; left: 75px; top: 85px; z-index: 2;
+  transform-origin: 96% 41%;   /* end of the handle */
+  animation: hit 1.5s infinite;
+}
+.nail {
+  position: absolute; left: 96px; top: 196px;
+  width: 10px; height: 55px; background: #777;
+  animation: sink 1.5s infinite;
+}
+.nail::before {   /* head of the nail */
+  content: ""; position: absolute; left: -9px; top: 0;
+  width: 28px; height: 7px; background: #555; border-radius: 3px;
+}
+.wood { width: 120px; left: 100px; top: 160px; z-index: 1; transform: rotate(90deg); }
+@keyframes hit {
+  0%, 30%   { transform: rotate(40deg); }  /* up */
+  50%       { transform: rotate(0deg); }   /* touch */
+  60%       { transform: rotate(-5deg); }  /* push */
+  100%      { transform: rotate(40deg); }
+}
+@keyframes sink {
+  0%, 50%   { transform: translateY(0); }
+  60%, 90%  { transform: translateY(18px); }
+  100%      { transform: translateY(0); }
+}
+
+/* drill */
+.drill-box { position: relative; width: 145px; height: 105px; }
+.drill { position: absolute; width: 108px; left: 37px; top: 0; }
+.bit {
+  position: absolute; width: 32px; height: 40px; left: 18px; top: -1px;
+  animation: spin 0.15s linear infinite;
+}
+@keyframes spin {
+  50% { transform: scaleY(-1); }
+}
+
+/* logo */
+.logo { width: 170px; height: 120px; object-fit: cover; object-position: 50% 34%; }
+
+/* saw */
+.saw { width: 108px; margin: 0 25px; animation: cut 2s ease-in-out infinite alternate; }
+@keyframes cut {
+  from { transform: translateX(-14px) rotate(-52deg); }
+  to   { transform: translateX(14px) rotate(-52deg); }
+}
+
+/* spanner */
+.spanner-box { width: 130px; display: flex; justify-content: center; }
+.spanner {
+  width: 55px; height: 122px; object-fit: cover;
+  transform-origin: 50% 82%;   /* the jaw that holds the nut */
+  animation: turn 2s ease-in-out infinite alternate;
+}
+@keyframes turn {
+  from { transform: rotate(-45deg); }
+  to   { transform: rotate(45deg); }
+}
+
+/* tool cards */
+.list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 20px 40px; }
+.card { width: 220px; padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+.card img { width: 100%; height: 140px; object-fit: contain; }
+
+/* image slider */
+.slider input[type="radio"] { display: none; }
+.slider img { display: none; width: 100%; height: 240px; object-fit: contain; }
+.slider input[type="radio"]:checked + img { display: block; }
+
+.dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0; }
+.dots label {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ccc; cursor: pointer; transition: background 0.2s;
+}
+.slider:has(input:nth-of-type(1):checked) .dots label:nth-child(1),
+.slider:has(input:nth-of-type(2):checked) .dots label:nth-child(2),
+.slider:has(input:nth-of-type(3):checked) .dots label:nth-child(3),
+.slider:has(input:nth-of-type(4):checked) .dots label:nth-child(4),
+.slider:has(input:nth-of-type(5):checked) .dots label:nth-child(5) {
+  background: #4150f7;
+}
